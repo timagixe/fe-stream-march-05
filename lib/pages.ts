@@ -1,0 +1,23 @@
+export type AppPage = {
+  href: string;
+  title: string;
+};
+
+export const APP_PAGES: AppPage[] = [
+  {
+    href: "/",
+    title: "Welcome",
+  },
+  {
+    href: "/activity-video-preload",
+    title: "Activity + Video Preloading",
+  },
+  {
+    href: "/use-effect-event",
+    title: "useEffectEvent Guide",
+  },
+];
+
+export function getPageTitle(pathname: string) {
+  return APP_PAGES.find((page) => page.href === pathname)?.title ?? "Page";
+}
