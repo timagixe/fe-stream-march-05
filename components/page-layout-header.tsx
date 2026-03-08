@@ -23,7 +23,7 @@ export function PageLayoutHeader() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <p className="text-sm font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            FE Stream March 05
+            FE Stream March 12
           </p>
           <h1 className="text-2xl font-semibold tracking-tight">Playground Pages</h1>
           <p className="text-sm text-muted-foreground">
