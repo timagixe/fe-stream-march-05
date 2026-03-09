@@ -20,6 +20,10 @@ export const APP_PAGES: AppPage[] = [
     href: "/use-effect-event",
     title: "useEffectEvent Guide",
   },
+  {
+    href: "/use-id",
+    title: "useId Guide",
+  },
 ];
 
 export function getPageTitle(pathname: string) {
