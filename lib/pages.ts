@@ -9,6 +9,10 @@ export const APP_PAGES: AppPage[] = [
     title: "Welcome",
   },
   {
+    href: "/activity-component",
+    title: "Activity Component Guide",
+  },
+  {
     href: "/activity-video-preload",
     title: "Activity + Video Preloading",
   },
