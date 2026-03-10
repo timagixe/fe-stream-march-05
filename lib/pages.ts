@@ -28,6 +28,10 @@ export const APP_PAGES: AppPage[] = [
     href: "/use",
     title: "use Hook Guide",
   },
+  {
+    href: "/ref-callback-cleanup-function",
+    title: "Ref Callback Cleanup Function",
+  },
 ];
 
 export function getPageTitle(pathname: string) {
