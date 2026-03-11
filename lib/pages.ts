@@ -9,6 +9,10 @@ export const APP_PAGES: AppPage[] = [
     title: "Welcome",
   },
   {
+    href: "/form-actions",
+    title: "Form Actions Guide",
+  },
+  {
     href: "/metadata",
     title: "Metadata Tag Support",
   },
