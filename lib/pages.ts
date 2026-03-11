@@ -13,6 +13,10 @@ export const APP_PAGES: AppPage[] = [
     title: "Form Actions Guide",
   },
   {
+    href: "/ref-as-prop",
+    title: "Ref As Prop Guide",
+  },
+  {
     href: "/metadata",
     title: "Metadata Tag Support",
   },
