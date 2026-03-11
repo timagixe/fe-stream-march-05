@@ -9,6 +9,10 @@ export const APP_PAGES: AppPage[] = [
     title: "Welcome",
   },
   {
+    href: "/context",
+    title: "Context Guide",
+  },
+  {
     href: "/activity-component",
     title: "Activity Component Guide",
   },
