@@ -25,6 +25,10 @@ export const APP_PAGES: AppPage[] = [
     title: "use Hook Guide",
   },
   {
+    href: "/use-deferred-value",
+    title: "useDeferredValue Guide",
+  },
+  {
     href: "/ref-callback-cleanup-function",
     title: "Ref Callback Cleanup Function",
   },
