@@ -218,6 +218,90 @@ export default function App() {
 }
 `;
 
+const videoPreloadExample = `import { Activity, useEffect, useRef, useState } from "react";
+
+const MOVIE = {
+  title: "Big Buck Bunny",
+  videoUrl:
+    "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+};
+
+function useAutoplay(showTrailer, videoRef) {
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!(video instanceof HTMLVideoElement)) return;
+
+    if (!showTrailer) {
+      video.pause();
+      return;
+    }
+
+    video.volume = 1;
+    void video.play();
+
+    return () => {
+      video.pause();
+    };
+  }, [showTrailer, videoRef]);
+}
+
+function MovieTrailer({ movie }) {
+  const [showTrailer, setShowTrailer] = useState(false);
+  const videoRef = useRef(null);
+
+  useAutoplay(showTrailer, videoRef);
+
+  return (
+    <div style={{ fontFamily: "system-ui", padding: 20, color: "#1c1917" }}>
+      <button
+        onClick={() => setShowTrailer((value) => !value)}
+        style={{
+          marginBottom: 16,
+          padding: "10px 14px",
+          borderRadius: 12,
+          border: "none",
+          background: "#2563eb",
+          color: "white",
+          cursor: "pointer",
+          fontWeight: 600,
+        }}
+      >
+        {showTrailer ? "Hide trailer" : "Watch trailer"}
+      </button>
+
+      <p style={{ color: "#57534e" }}>
+        The video stays mounted while hidden, so <code>preload="auto"</code> can
+        fetch media before the trailer is shown.
+      </p>
+
+      <Activity mode={showTrailer ? "visible" : "hidden"}>
+        <div style={{ overflow: "hidden", borderRadius: 16 }}>
+          <video
+            ref={videoRef}
+            src={movie.videoUrl}
+            title={movie.title}
+            loop
+            controls
+            preload="auto"
+            style={{
+              width: "100%",
+              maxWidth: 720,
+              borderRadius: 16,
+              border: "1px solid #cbd5e1",
+              background: "#e2e8f0",
+            }}
+          />
+        </div>
+      </Activity>
+    </div>
+  );
+}
+
+export default function App() {
+  return <MovieTrailer movie={MOVIE} />;
+}
+`;
+
 const wrongResetExample = `import { Activity, useState } from "react";
 
 function DraftForm() {
@@ -560,6 +644,13 @@ export default function ActivityComponentPage() {
               code={preloadExample}
               tone="good"
               height={440}
+            />
+            <SandpackCard
+              title="Keep media mounted so preload can work"
+              description="This is the example previously shown on the dedicated video-preload page. Activity keeps the video element in the DOM while hidden, which lets the browser honor preload and makes trailer playback feel immediate when the user reveals it."
+              code={videoPreloadExample}
+              tone="good"
+              height={500}
             />
           </div>
         </section>
