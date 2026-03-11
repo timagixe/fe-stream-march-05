@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 
 type FeatureRow = {
   feature: string;
@@ -17,6 +18,19 @@ type FeatureRow = {
   description: string;
   sources: string[];
 };
+
+const COVERED_FEATURE_MATCHERS = new Set([
+  "useid",
+  "usedeferredvalue",
+  "useeffectevent",
+  "activity",
+  "document metadata tags in components",
+  "context as provider shorthand",
+  "ref cleanup functions",
+  "react dom form actions form action formaction useformstatus requestformreset",
+  "ref as a prop element ref deprecation",
+  "use",
+]);
 
 function parseMarkdownTable(text: string): FeatureRow[] {
   const lines = text
@@ -80,6 +94,23 @@ function formatSourceLabel(url: string) {
   return `${hostname}${pathname}`;
 }
 
+function normalizeFeatureName(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/`/g, "")
+    .replace(/<|>/g, "")
+    .replace(/\+/g, " ")
+    .replace(/\./g, " ")
+    .replace(/\([^)]*\)/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function isCoveredFeature(feature: string) {
+  const normalizedFeature = normalizeFeatureName(feature);
+  return COVERED_FEATURE_MATCHERS.has(normalizedFeature);
+}
+
 async function getFeatureRows() {
   const filePath = path.join(process.cwd(), "./docs/table-of-features.md");
   const content = await fs.readFile(filePath, "utf8");
@@ -138,7 +169,13 @@ export default async function Page() {
               </TableHeader>
               <TableBody>
                 {rows.map((row) => (
-                  <TableRow key={`${row.feature}-${row.version}`}>
+                  <TableRow
+                    key={`${row.feature}-${row.version}`}
+                    className={cn(
+                      isCoveredFeature(row.feature) &&
+                        "bg-emerald-50/80 hover:bg-emerald-100/70",
+                    )}
+                  >
                     <TableCell className="whitespace-normal text-foreground">
                       <div className="font-medium leading-6">
                         {renderInlineCode(row.feature)}
