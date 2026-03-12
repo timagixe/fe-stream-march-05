@@ -454,8 +454,7 @@ export default function RefAsPropPage() {
                 props contract.
               </p>
               <p>
-                The GitHub release also explicitly marks{" "}
-                <code className="font-mono">element.ref</code> as deprecated and
+                <code className="font-mono">element.ref</code> is deprecated and
                 points library authors toward{" "}
                 <code className="font-mono">element.props.ref</code>.
               </p>
