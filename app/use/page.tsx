@@ -504,11 +504,6 @@ export default function UseHookPage() {
             </CardContent>
           </Card>
         </section>
-
-        <p className="text-sm text-muted-foreground">
-          Research used for this page: official React docs plus the local notes
-          in <code className="font-mono">docs/use</code>.
-        </p>
       </div>
     </main>
   );

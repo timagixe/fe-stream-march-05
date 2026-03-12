@@ -25,22 +25,25 @@ const exampleCode = `function BlogPost({ post }) {
 const supportedTags = [
   {
     tag: "<title>",
-    detail: "Can be rendered from any component and React hoists it into document head.",
+    detail:
+      "Can be rendered from any component and React hoists it into document head.",
   },
   {
     tag: "<meta>",
-    detail: "Supports document metadata like description, author, keywords, and charset.",
+    detail:
+      "Supports document metadata like description, author, keywords, and charset.",
   },
   {
     tag: "<link>",
-    detail: "Supports related resources like canonical URLs, icons, and stylesheets.",
+    detail:
+      "Supports related resources like canonical URLs, icons, and stylesheets.",
   },
 ];
 
 const caveats = [
   "Render only one document <title> at a time. Multiple active titles lead to undefined browser and search engine behavior.",
   "For <meta>, item-level metadata with itemProp is not hoisted into document head.",
-  "For <link rel=\"stylesheet\">, add precedence if you want React's stylesheet ordering and loading behavior.",
+  'For <link rel="stylesheet">, add precedence if you want React\'s stylesheet ordering and loading behavior.',
   "You may still want a metadata library when routes need layered overrides or framework-specific merging rules.",
 ];
 
@@ -83,7 +86,9 @@ export default function MetadataPage() {
           {supportedTags.map((item) => (
             <Card key={item.tag} className="border-border/70 shadow-sm">
               <CardHeader className="pb-2">
-                <CardTitle className="text-lg font-semibold">{item.tag}</CardTitle>
+                <CardTitle className="text-lg font-semibold">
+                  {item.tag}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm leading-6 text-muted-foreground">
@@ -97,7 +102,9 @@ export default function MetadataPage() {
         <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <Card className="border-border/70 shadow-sm">
             <CardHeader>
-              <CardTitle className="text-2xl">How it looks in a component</CardTitle>
+              <CardTitle className="text-2xl">
+                How it looks in a component
+              </CardTitle>
             </CardHeader>
             <CardContent>
               <pre className="overflow-x-auto rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm leading-6 text-sky-950">
@@ -130,23 +137,13 @@ export default function MetadataPage() {
             {caveats.map((item) => (
               <Card key={item} size="sm" className="border-border/70 shadow-sm">
                 <CardContent className="pt-3">
-                  <p className="text-sm leading-6 text-muted-foreground">{item}</p>
+                  <p className="text-sm leading-6 text-muted-foreground">
+                    {item}
+                  </p>
                 </CardContent>
               </Card>
             ))}
           </div>
-        </section>
-
-        <section className="rounded-3xl border border-border/70 bg-background/80 p-6 shadow-sm">
-          <h2 className="text-xl font-semibold tracking-tight">Sources used</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Summarized from the local notes in{" "}
-            <code className="font-mono">docs/metadata</code>, especially the
-            React release note and the dedicated docs for{" "}
-            <code className="font-mono">&lt;title&gt;</code>,{" "}
-            <code className="font-mono">&lt;meta&gt;</code>, and{" "}
-            <code className="font-mono">&lt;link&gt;</code>.
-          </p>
         </section>
       </div>
     </main>

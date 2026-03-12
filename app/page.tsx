@@ -128,13 +128,11 @@ export default async function Page() {
             Speech topic
           </span>
           <h2 className="text-4xl font-semibold tracking-tight text-balance">
-            Latest React features, best practices, and the caveats that matter
-            in real apps
+            New React features and when to use them
           </h2>
           <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
-            This session focuses on what changed recently in React, how those
-            APIs fit into production code, and where teams usually make the
-            wrong tradeoffs when adopting them too quickly.
+            A short look at recent React changes, practical use cases, and
+            common mistakes.
           </p>
         </section>
 

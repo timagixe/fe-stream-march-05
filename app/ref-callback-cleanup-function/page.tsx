@@ -641,12 +641,6 @@ export default function RefCallbackCleanupFunctionPage() {
             </CardContent>
           </Card>
         </section>
-
-        <p className="text-sm text-muted-foreground">
-          Research used for this page: official React 19 docs and upgrade notes,
-          plus the local research notes in{" "}
-          <code className="font-mono">docs/ref-callback-function</code>.
-        </p>
       </div>
     </main>
   );

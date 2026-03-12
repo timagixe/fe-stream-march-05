@@ -6,69 +6,52 @@ import { Sandpack } from "@codesandbox/sandpack-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const slowListExample = `import { useDeferredValue, useState } from "react";
+const slowListFile = `import { memo } from "react";
 
-function SlowList({ text }) {
-  const items = Array.from({ length: 120 }, (_, index) => \`\${text || "Item"} #\${index + 1}\`);
+const SlowList = memo(function SlowList({ text }) {
 
-  return (
-    <ul style={{ display: "grid", gap: 8, padding: 0, listStyle: "none", margin: 0 }}>
-      {items.map((item) => {
-        const start = performance.now();
-        while (performance.now() - start < 2) {
-          // Artificially slow each row so the defer is obvious.
-        }
+  let items = [];
+  for (let i = 0; i < 250; i++) {
+    items.push(<SlowItem key={i} text={text} />);
+  }
+  return <ul className="items">{items}</ul>;
+});
 
-        return (
-          <li
-            key={item}
-            style={{
-              padding: "8px 10px",
-              borderRadius: 10,
-              border: "1px solid #e7e5e4",
-              background: "white",
-            }}
-          >
-            {item}
-          </li>
-        );
-      })}
-    </ul>
-  );
+function SlowItem({ text }) {
+  let startTime = performance.now();
+  while (performance.now() - startTime < 1) {}
+
+  return <li className="item">Text: {text}</li>;
 }
+
+export default SlowList;
+`;
+
+const deferredAppFile = `import { useState, useDeferredValue } from "react";
+import SlowList from "./SlowList.js";
 
 export default function App() {
   const [text, setText] = useState("");
   const deferredText = useDeferredValue(text);
-  const isStale = text !== deferredText;
-
   return (
-    <div style={{ fontFamily: "system-ui", padding: 20, display: "grid", gap: 16 }}>
-      <label style={{ display: "grid", gap: 8 }}>
-        <span>Type quickly. The input stays urgent; the list lags on purpose.</span>
-        <input
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder="Filter the slow list"
-          style={{
-            padding: "10px 12px",
-            borderRadius: 12,
-            border: "1px solid #d6d3d1",
-          }}
-        />
-      </label>
+    <>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <SlowList text={deferredText} />
+    </>
+  );
+}
+`;
 
-      <div
-        style={{
-          opacity: isStale ? 0.45 : 1,
-          transition: isStale ? "opacity 160ms linear" : "opacity 0s linear",
-          maxHeight: 280,
-          overflow: "auto",
-        }}
-      >
-        <SlowList text={deferredText} />
-      </div>
-    </div>
+const unoptimizedAppFile = `import { useState } from "react";
+import SlowList from "./SlowList.js";
+
+export default function App() {
+  const [text, setText] = useState("");
+  return (
+    <>
+      <input value={text} onChange={(e) => setText(e.target.value)} />
+      <SlowList text={text} />
+    </>
   );
 }
 `;
@@ -202,17 +185,21 @@ function PrincipleCard({ title, body }: { title: string; body: string }) {
 type SandpackCardProps = {
   title: string;
   description: string;
-  code: string;
+  code?: string;
+  files?: Record<string, string>;
   tone?: "default" | "good" | "bad";
   height?: number;
+  showConsole?: boolean;
 };
 
 function SandpackCard({
   title,
   description,
   code,
+  files,
   tone = "default",
   height = 340,
+  showConsole = false,
 }: SandpackCardProps) {
   const toneClassName =
     tone === "good"
@@ -220,6 +207,8 @@ function SandpackCard({
       : tone === "bad"
         ? "border-rose-200 bg-rose-50/70"
         : "border-amber-200 bg-amber-50/70";
+
+  const sandpackFiles = files ?? { "/App.js": code! };
 
   return (
     <Card className={`overflow-hidden border ${toneClassName}`}>
@@ -233,9 +222,7 @@ function SandpackCard({
         <div className="overflow-hidden rounded-2xl border border-black/10">
           <Sandpack
             template="react"
-            files={{
-              "/App.js": code,
-            }}
+            files={sandpackFiles}
             customSetup={{
               dependencies: { react: "19.2.4", "react-dom": "19.2.4" },
             }}
@@ -243,6 +230,8 @@ function SandpackCard({
               showLineNumbers: true,
               editorHeight: height,
               showNavigator: true,
+              showConsole,
+              showConsoleButton: showConsole,
             }}
             theme="light"
           />
@@ -252,7 +241,13 @@ function SandpackCard({
   );
 }
 
-function SourceLink({ href, children }: { href: string; children: React.ReactNode }) {
+function SourceLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
   return (
     <a
       href={href}
@@ -442,16 +437,6 @@ export default function UseDeferredValuePage() {
               <span className="text-rose-500">-</span>
               <span>
                 <strong className="text-slate-900">
-                  Updates already inside a Transition are not deferred again.
-                </strong>{" "}
-                React documents that the hook returns the new value immediately
-                in that case.
-              </span>
-            </li>
-            <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
-              <span className="text-rose-500">-</span>
-              <span>
-                <strong className="text-slate-900">
                   Background Effects wait for commit.
                 </strong>{" "}
                 Effects from the deferred render do not fire until that render
@@ -468,11 +453,29 @@ export default function UseDeferredValuePage() {
 
           <div className="mb-8">
             <SandpackCard
-              title="1. Keep typing responsive while a slow list lags"
-              description="This mirrors the docs' main performance story: urgent text input updates immediately, while the expensive list rerenders in the background."
-              code={slowListExample}
+              title="1. Deferred — typing stays responsive"
+              description="useDeferredValue lets React keep the input urgent while the expensive SlowList rerenders in the background. Check the console to see render logs."
+              files={{
+                "/App.js": deferredAppFile,
+                "/SlowList.js": slowListFile,
+              }}
               tone="good"
               height={360}
+              showConsole
+            />
+          </div>
+
+          <div className="mb-8">
+            <SandpackCard
+              title="2. Unoptimized — typing lags with the list"
+              description="Without useDeferredValue the input and the slow list rerender synchronously on every keystroke, making typing feel stuck."
+              files={{
+                "/App.js": unoptimizedAppFile,
+                "/SlowList.js": slowListFile,
+              }}
+              tone="bad"
+              height={360}
+              showConsole
             />
           </div>
 
@@ -493,34 +496,6 @@ export default function UseDeferredValuePage() {
             tone="bad"
             height={330}
           />
-        </section>
-
-        <section className="space-y-6">
-          <h2 className="flex items-center gap-2 text-2xl font-semibold text-amber-500">
-            <span className="text-3xl">=</span> Sources
-          </h2>
-          <Card className="border-border/70 shadow-sm">
-            <CardContent className="space-y-4 pt-6 text-sm leading-7 text-muted-foreground">
-              <p>
-                This page uses the local notes in{" "}
-                <code className="font-mono">
-                  docs/use-deferred-value-and-initial-value-support
-                </code>{" "}
-                plus the official React reference and release notes.
-              </p>
-              <div className="flex flex-col gap-2">
-                <SourceLink href="https://react.dev/reference/react/useDeferredValue">
-                  react.dev: useDeferredValue reference
-                </SourceLink>
-                <SourceLink href="https://github.com/facebook/react/releases/tag/v18.0.0">
-                  React 18.0.0 release notes
-                </SourceLink>
-                <SourceLink href="https://github.com/facebook/react/releases/tag/v19.0.0">
-                  React 19.0.0 release notes
-                </SourceLink>
-              </div>
-            </CardContent>
-          </Card>
         </section>
       </div>
     </main>

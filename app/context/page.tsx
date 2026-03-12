@@ -310,7 +310,13 @@ function SandpackCard({
   );
 }
 
-function SourceLink({ href, children }: { href: string; children: React.ReactNode }) {
+function SourceLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
   return (
     <a
       href={href}
@@ -347,8 +353,9 @@ export default function ContextPage() {
             </h1>
             <p className="max-w-3xl text-lg leading-8 text-muted-foreground">
               Starting in React 19, the context object itself can be rendered as
-              the provider with <code className="font-mono">&lt;Context value=...&gt;</code>.
-              From there, context can be consumed with{" "}
+              the provider with{" "}
+              <code className="font-mono">&lt;Context value=...&gt;</code>. From
+              there, context can be consumed with{" "}
               <code className="font-mono">useContext(Context)</code>, with{" "}
               <code className="font-mono">use(Context)</code> when conditional
               reads matter, or with the legacy{" "}
@@ -386,8 +393,8 @@ export default function ContextPage() {
                 out in the release notes and the context docs.
               </p>
               <p>
-                The context object still does not store live state by itself.
-                It only identifies which provider and consumers belong together.
+                The context object still does not store live state by itself. It
+                only identifies which provider and consumers belong together.
               </p>
             </CardContent>
           </Card>
@@ -424,8 +431,9 @@ export default function ContextPage() {
                 Create context outside components
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                The docs still expect <code className="font-mono">createContext</code>{" "}
-                to run at module scope, not inside a render.
+                The docs still expect{" "}
+                <code className="font-mono">createContext</code> to run at
+                module scope, not inside a render.
               </p>
             </div>
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4">
@@ -451,9 +459,7 @@ export default function ContextPage() {
         </section>
 
         <section className="mb-2">
-          <h2 className="mb-6 text-2xl font-semibold text-sky-700">
-            Caveats
-          </h2>
+          <h2 className="mb-6 text-2xl font-semibold text-sky-700">Caveats</h2>
           <ul className="space-y-4 text-slate-700">
             <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
               <span className="text-rose-500">•</span>
@@ -529,24 +535,6 @@ export default function ContextPage() {
             tone="bad"
             height={340}
           />
-        </section>
-
-        <section className="space-y-6">
-          <h2 className="text-2xl font-semibold text-sky-700">Sources</h2>
-          <Card className="border-border/70 shadow-sm">
-            <CardContent className="space-y-4 pt-6 text-sm leading-7 text-muted-foreground">
-              <p>
-                Primary source in this repo:{" "}
-                <code className="font-mono">docs/context/react-dev-article.md</code>
-              </p>
-              <p>
-                Release note referenced for the React 19 provider shorthand:{" "}
-                <SourceLink href="https://github.com/facebook/react/releases/tag/v19.0.0">
-                  React 19.0.0 release notes
-                </SourceLink>
-              </p>
-            </CardContent>
-          </Card>
         </section>
       </div>
     </main>

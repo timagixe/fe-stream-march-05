@@ -172,13 +172,7 @@ export default function App() {
 }
 `;
 
-function PrincipleCard({
-  title,
-  body,
-}: {
-  title: string;
-  body: string;
-}) {
+function PrincipleCard({ title, body }: { title: string; body: string }) {
   return (
     <Card className="border-border/70 shadow-sm">
       <CardHeader className="pb-3">
@@ -273,10 +267,11 @@ export default function UseIdPage() {
               <code className="rounded bg-background px-1.5 py-0.5 font-mono text-sm">
                 useId()
               </code>{" "}
-              generates unique IDs for DOM relationships, especially accessibility
-              attributes. It exists so reusable components can safely connect things
-              like labels, descriptions, and controls without colliding IDs or causing
-              server/client hydration mismatches.
+              generates unique IDs for DOM relationships, especially
+              accessibility attributes. It exists so reusable components can
+              safely connect things like labels, descriptions, and controls
+              without colliding IDs or causing server/client hydration
+              mismatches.
             </p>
           </div>
         </section>
@@ -306,8 +301,9 @@ export default function UseIdPage() {
                 const id = useId()
               </div>
               <p>
-                Call it at the top level of a component. It takes no parameters and
-                returns a unique string for that hook call in that component instance.
+                Call it at the top level of a component. It takes no parameters
+                and returns a unique string for that hook call in that component
+                instance.
               </p>
               <p>
                 In practice, you usually pass that string to attributes such as{" "}
@@ -326,17 +322,17 @@ export default function UseIdPage() {
             </CardHeader>
             <CardContent className="space-y-3 text-sm leading-6 text-muted-foreground">
               <p>
-                Use it when you need a stable relationship between DOM elements and
-                that relationship must stay unique even if the component is rendered
-                multiple times.
+                Use it when you need a stable relationship between DOM elements
+                and that relationship must stay unique even if the component is
+                rendered multiple times.
               </p>
               <p>
-                Typical examples are form labels, hint text, error text, disclosure
-                buttons, and ARIA-linked UI.
+                Typical examples are form labels, hint text, error text,
+                disclosure buttons, and ARIA-linked UI.
               </p>
               <p>
-                If one component needs several related IDs, generate one base ID and
-                derive suffixes from it.
+                If one component needs several related IDs, generate one base ID
+                and derive suffixes from it.
               </p>
             </CardContent>
           </Card>
@@ -352,8 +348,8 @@ export default function UseIdPage() {
                 Use it to connect accessible markup
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                The most common use is linking labels, hints, errors, and controls to
-                the correct element.
+                The most common use is linking labels, hints, errors, and
+                controls to the correct element.
               </p>
             </div>
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4">
@@ -361,10 +357,10 @@ export default function UseIdPage() {
                 Prefer one base ID for related elements
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Calling <code className="font-mono">useId()</code> once and creating
-                suffixes like <code className="font-mono">-label</code> or{" "}
-                <code className="font-mono">-hint</code> keeps the component easier to
-                follow.
+                Calling <code className="font-mono">useId()</code> once and
+                creating suffixes like <code className="font-mono">-label</code>{" "}
+                or <code className="font-mono">-hint</code> keeps the component
+                easier to follow.
               </p>
             </div>
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4">
@@ -372,9 +368,9 @@ export default function UseIdPage() {
                 Prefer refs for imperative DOM access
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                If your goal is focusing an input or reading a DOM node from JS, that
-                is usually a <code className="font-mono">useRef</code> problem, not a{" "}
-                <code className="font-mono">useId</code> problem.
+                If your goal is focusing an input or reading a DOM node from JS,
+                that is usually a <code className="font-mono">useRef</code>{" "}
+                problem, not a <code className="font-mono">useId</code> problem.
               </p>
             </div>
           </div>
@@ -388,35 +384,46 @@ export default function UseIdPage() {
             <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
               <span className="text-rose-500">•</span>
               <span>
-                <strong className="text-slate-900">Do not use it for list keys.</strong>{" "}
+                <strong className="text-slate-900">
+                  Do not use it for list keys.
+                </strong>{" "}
                 Keys should come from your data.
               </span>
             </li>
             <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
               <span className="text-rose-500">•</span>
               <span>
-                <strong className="text-slate-900">Do not call it inside loops or conditions.</strong>{" "}
+                <strong className="text-slate-900">
+                  Do not call it inside loops or conditions.
+                </strong>{" "}
                 It is a Hook and follows the Rules of Hooks.
               </span>
             </li>
             <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
               <span className="text-rose-500">•</span>
               <span>
-                <strong className="text-slate-900">Do not use it for cache keys or general uniqueness.</strong>{" "}
+                <strong className="text-slate-900">
+                  Do not use it for cache keys or general uniqueness.
+                </strong>{" "}
                 It is not a durable data identifier.
               </span>
             </li>
             <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
               <span className="text-rose-500">•</span>
               <span>
-                <strong className="text-slate-900">SSR still requires matching trees.</strong>{" "}
-                The server and client must render the same structure for IDs to line up during hydration.
+                <strong className="text-slate-900">
+                  SSR still requires matching trees.
+                </strong>{" "}
+                The server and client must render the same structure for IDs to
+                line up during hydration.
               </span>
             </li>
             <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
               <span className="text-rose-500">•</span>
               <span>
-                <strong className="text-slate-900">It currently cannot be used in async Server Components.</strong>
+                <strong className="text-slate-900">
+                  It currently cannot be used in async Server Components.
+                </strong>
               </span>
             </li>
           </ul>
@@ -474,25 +481,22 @@ export default function UseIdPage() {
           <Card className="border-border/70 shadow-sm">
             <CardContent className="space-y-4 pt-6 text-sm leading-7 text-muted-foreground">
               <p>
-                Use <code className="font-mono">useId()</code> when the browser markup
-                needs unique relationships that are local to a component instance.
+                Use <code className="font-mono">useId()</code> when the browser
+                markup needs unique relationships that are local to a component
+                instance.
               </p>
               <p>
-                That usually means accessibility: labels, descriptions, panels, and
-                related controls.
+                That usually means accessibility: labels, descriptions, panels,
+                and related controls.
               </p>
               <p>
-                Do not treat it as an app-level identifier. If identity comes from your
-                data, use the data. If imperative access comes from JavaScript, use refs.
+                Do not treat it as an app-level identifier. If identity comes
+                from your data, use the data. If imperative access comes from
+                JavaScript, use refs.
               </p>
             </CardContent>
           </Card>
         </section>
-
-        <p className="text-sm text-muted-foreground">
-          Research used for this page: official React docs plus the local notes in{" "}
-          <code className="font-mono">docs/use-id</code>.
-        </p>
       </div>
     </main>
   );

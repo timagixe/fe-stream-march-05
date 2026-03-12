@@ -441,11 +441,6 @@ export default function UseEffectEventGuide() {
             </Card>
           </div>
         </section>
-
-        <p className="text-sm text-muted-foreground">
-          These examples use <code className="font-mono">useEffectEvent</code>{" "}
-          from React 19.2.4.
-        </p>
       </div>
     </main>
   );

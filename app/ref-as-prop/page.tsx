@@ -348,7 +348,13 @@ function SandpackCard({
   );
 }
 
-function SourceLink({ href, children }: { href: string; children: React.ReactNode }) {
+function SourceLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
   return (
     <a
       href={href}
@@ -443,9 +449,10 @@ export default function RefAsPropPage() {
                 {"element.props.ref"}
               </div>
               <p>
-                The local docs in <code className="font-mono">docs/ref-as-prop</code>{" "}
-                and the official React 19 release notes align on the core
-                message: new function components can treat{" "}
+                The local docs in{" "}
+                <code className="font-mono">docs/ref-as-prop</code> and the
+                official React 19 release notes align on the core message: new
+                function components can treat{" "}
                 <code className="font-mono">ref</code> as part of the normal
                 props contract.
               </p>
@@ -460,7 +467,9 @@ export default function RefAsPropPage() {
 
           <Card className="border-border/70 shadow-sm">
             <CardHeader>
-              <CardTitle className="text-2xl">What changed in React 19</CardTitle>
+              <CardTitle className="text-2xl">
+                What changed in React 19
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm leading-7 text-muted-foreground">
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
@@ -475,8 +484,9 @@ export default function RefAsPropPage() {
                 <p className="mt-2">
                   Many simple <code className="font-mono">forwardRef</code>{" "}
                   wrappers become plain function components, while imperative
-                  APIs move to <code className="font-mono">useImperativeHandle</code>{" "}
-                  with less ceremony.
+                  APIs move to{" "}
+                  <code className="font-mono">useImperativeHandle</code> with
+                  less ceremony.
                 </p>
               </div>
             </CardContent>
@@ -617,29 +627,6 @@ export default function RefAsPropPage() {
             tone="default"
             height={410}
           />
-        </section>
-
-        <section className="space-y-6">
-          <h2 className="flex items-center gap-2 text-2xl font-semibold text-indigo-600">
-            <span className="text-3xl">=</span> Sources
-          </h2>
-          <Card className="border-border/70 shadow-sm">
-            <CardContent className="space-y-4 pt-6 text-sm leading-7 text-muted-foreground">
-              <p>
-                This page uses the local research in{" "}
-                <code className="font-mono">docs/ref-as-prop</code> together
-                with the official React 19 release material.
-              </p>
-              <div className="flex flex-col gap-2">
-                <SourceLink href="https://react.dev/blog/2024/12/05/react-19">
-                  react.dev: React 19 blog post
-                </SourceLink>
-                <SourceLink href="https://github.com/facebook/react/releases/tag/v19.0.0">
-                  GitHub: React 19.0.0 release notes
-                </SourceLink>
-              </div>
-            </CardContent>
-          </Card>
         </section>
       </div>
     </main>

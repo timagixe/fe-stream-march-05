@@ -614,16 +614,6 @@ export default function FormActionsPage() {
               <span className="text-rose-500">-</span>
               <span>
                 <strong className="text-slate-900">
-                  Function actions are not generic GET handlers.
-                </strong>{" "}
-                The React docs state they submit as POST even if the form method
-                prop says otherwise.
-              </span>
-            </li>
-            <li className="flex gap-3 rounded-lg border border-rose-200 bg-rose-50 p-4">
-              <span className="text-rose-500">-</span>
-              <span>
-                <strong className="text-slate-900">
                   Automatic reset mostly helps uncontrolled inputs.
                 </strong>{" "}
                 If you mirror the form in React state, that state still needs
@@ -685,29 +675,6 @@ export default function FormActionsPage() {
             tone="good"
             height={430}
           />
-        </section>
-
-        <section className="space-y-6">
-          <h2 className="flex items-center gap-2 text-2xl font-semibold text-sky-600">
-            <span className="text-3xl">=</span> Sources
-          </h2>
-          <Card className="border-border/70 shadow-sm">
-            <CardContent className="space-y-4 pt-6 text-sm leading-7 text-muted-foreground">
-              <p>
-                This page was built from the local research folder{" "}
-                <code className="font-mono">docs/form-actions</code> and the
-                official React 19 release material.
-              </p>
-              <div className="flex flex-col gap-2">
-                <SourceLink href="https://react.dev/blog/2024/12/05/react-19">
-                  react.dev: React 19 blog post
-                </SourceLink>
-                <SourceLink href="https://github.com/facebook/react/releases/tag/v19.0.0">
-                  GitHub: React 19.0.0 release notes
-                </SourceLink>
-              </div>
-            </CardContent>
-          </Card>
         </section>
       </div>
     </main>
