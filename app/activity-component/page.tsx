@@ -499,13 +499,7 @@ function SandpackCard({
   );
 }
 
-function PrincipleCard({
-  title,
-  body,
-}: {
-  title: string;
-  body: string;
-}) {
+function PrincipleCard({ title, body }: { title: string; body: string }) {
   return (
     <Card className="border-border/70 shadow-sm">
       <CardHeader className="pb-3">
@@ -601,9 +595,8 @@ export default function ActivityComponentPage() {
               <p>
                 Use <code className="font-mono">mode=&quot;visible&quot;</code>{" "}
                 or <code className="font-mono">mode=&quot;hidden&quot;</code>.
-                Omit{" "}
-                <code className="font-mono">mode</code> only if visible is the
-                default you want.
+                Omit <code className="font-mono">mode</code> only if visible is
+                the default you want.
               </p>
               <p>
                 Hidden Activity preserves state, but it does not guarantee that
@@ -746,14 +739,6 @@ export default function ActivityComponentPage() {
               &lt;Activity&gt;
             </code>
             . If hiding it should stop it and forget it, unmount it.
-          </p>
-          <p className="max-w-4xl text-sm leading-7 text-muted-foreground">
-            This page is based on the local research under{" "}
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
-              docs/activity-component
-            </code>{" "}
-            and the official React Activity reference and React 19.2 release
-            notes.
           </p>
         </section>
       </div>

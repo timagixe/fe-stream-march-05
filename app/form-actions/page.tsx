@@ -503,11 +503,9 @@ export default function FormActionsPage() {
                 {"requestFormReset(formElement)"}
               </div>
               <p>
-                Based on the reviewed docs in{" "}
-                <code className="font-mono">docs/form-actions</code>, the key
-                mental model is that React DOM now treats form submission as a
-                first-class Action flow instead of forcing everything through{" "}
-                <code className="font-mono">onSubmit</code>.
+                The key mental model is that React DOM now treats form
+                submission as a first-class Action flow instead of forcing
+                everything through <code className="font-mono">onSubmit</code>.
               </p>
               <p>
                 One detail from the{" "}

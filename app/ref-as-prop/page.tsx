@@ -449,10 +449,7 @@ export default function RefAsPropPage() {
                 {"element.props.ref"}
               </div>
               <p>
-                The local docs in{" "}
-                <code className="font-mono">docs/ref-as-prop</code> and the
-                official React 19 release notes align on the core message: new
-                function components can treat{" "}
+                The core message is that new function components can treat{" "}
                 <code className="font-mono">ref</code> as part of the normal
                 props contract.
               </p>
